@@ -1,0 +1,8 @@
+metric,passed,total,percent,scope
+category_accuracy,25,30,83.3,historical_30_case_validation
+risk_accuracy,25,30,83.3,historical_30_case_validation
+routing_accuracy,27,30,90.0,historical_30_case_validation
+sop_verification,27,30,90.0,historical_30_case_validation
+expected_high_risk_routed_to_human_review,14,14,100.0,historical_30_case_validation
+high_risk_classification_recall,12,14,85.7,historical_30_case_validation
+ticket_persistence,30,30,100.0,historical_30_case_validation
