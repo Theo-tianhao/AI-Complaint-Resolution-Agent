@@ -11,6 +11,12 @@ An independently built and evaluated workflow prototype for complaint triage, hu
 | ---: | ---: | ---: | ---: |
 | 1,050 | 3 + 1 test workflow | 30 | 3 |
 
+[![AI / OPS — Portfolio cover](assets/cover.jpg)](docs/AI-Operations-Portfolio.pdf)
+
+**[查看完整作品集 PDF / View full portfolio (10 pages)](docs/AI-Operations-Portfolio.pdf)**
+
+## Real execution · 实际运行
+
 ![Real n8n complaint agent execution](assets/05-complaint-execution.jpg)
 
 *真实 n8n 运行界面：从客诉输入到模型推理、规则校验及工单入库。截图已脱敏；以下为历史 MVP 运行记录，非在线交互演示。*
