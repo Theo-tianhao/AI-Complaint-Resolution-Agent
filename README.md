@@ -11,6 +11,12 @@ An independently built and evaluated workflow prototype for complaint triage, hu
 | ---: | ---: | ---: | ---: |
 | 1,050 | 3 + 1 test workflow | 30 | 3 |
 
+![Real n8n complaint agent execution](assets/05-complaint-execution.jpg)
+
+*真实 n8n 运行界面：从客诉输入到模型推理、规则校验及工单入库。截图已脱敏；以下为历史 MVP 运行记录，非在线交互演示。*
+
+[技术实现说明 / Implementation notes](docs/implementation.md) · [测试指标 / Validation data](data/validation-summary.csv)
+
 ## 01 / Context & scope
 
 针对任务激励型 App 的公开评价，使用 Apify 采集 Google Play 1,000 条、App Store 50 条，共 1,050 条去重评价。研究发现奖励兑现、兑换与收益规则相关反馈较集中。首期重点验证分类、风险识别、知识匹配、人工分流和可追踪性，不执行真实资金或账号操作。
@@ -39,7 +45,29 @@ flowchart TD
 | 03 Product Insight & Iteration | Clean and aggregate a fixed VOC evaluation cohort, generate structured problem proposals, support simulated triage and follow-up. |
 | 04 VOC Validation Harness | Run cases in batches, throttle requests, compare results with reference labels and record evaluation metrics. |
 
-## 03 / Tool ecosystem
+## 03 / Workflow implementation · 真实工作流
+
+### 01 — Complaint resolution agent
+![Complaint workflow](assets/01-complaint-workflow.jpg)
+
+Chat 和批量 VOC 双入口 → 输入标准化 → 读取已批准 SOP → Groq 推理 → JavaScript 校验与风险分流 → 工单入库及回复草案。
+
+### 02 — SOP knowledge evolution
+![SOP workflow](assets/02-sop-workflow.jpg)
+
+已解决工单 → SOP 草案 → 人工审核 → 版本更新。截图为无新增合格案例时的执行状态，因此筛选节点之后未运行；历史记录中已验证新版知识回流。
+
+### 03 — Product insight
+![Product insight workflow](assets/03-product-insight-workflow.jpg)
+
+固定评估样本清洗、去重和聚合 → AI 生成产品问题 → 结构化校验与入库。历史验证中生成 3 条问题记录；截图为此前已有问题、重复运行时的去重状态。
+
+### 04 — VOC validation harness
+![Batch validation execution](assets/04-validation-execution.jpg)
+
+独立验证工作流逐批调用核心 Agent，5 条/批、间隔 30 秒，保存结果供评估。截图为实际执行记录，隐藏可关联原始评价的字段。
+
+## 04 / Tool ecosystem
 
 | Tool | Application |
 | --- | --- |
@@ -52,7 +80,7 @@ flowchart TD
 | Hosted Chat / Executions | Interactive demo and runtime verification |
 | ChatGPT | Assisted code and prompt drafting, debugging and test analysis |
 
-## 04 / Evaluation results
+## 05 / Evaluation results
 
 30 real VOC samples (six batches of five); AI-assisted reference labels require further human review.
 
@@ -68,7 +96,7 @@ flowchart TD
 
 A fixed five-case retest improved classification from 40% to 80% after model/prompt adjustments. In one comparable advertising case, token consumption decreased from 4,392 to 1,433 (67.4% reduction). Three product issue records were generated and persisted. One simulated SOP version update was reviewed and later matched by the complaint agent.
 
-## 05 / My contribution and limitations
+## 06 / My contribution and limitations
 
 - Personally defined business priorities, designed and configured workflows, ran tests, reviewed outputs and simulated approval/follow-up.
 - AI assisted with code, prompts, draft content and analysis. Final decisions and execution verification were my responsibility.
@@ -76,6 +104,6 @@ A fixed five-case retest improved classification from 40% to 80% after model/pro
 - The product-insight workflow was validated on a fixed cohort; continuous incremental ingestion, production interfaces and scheduled operation remain future work.
 - Tool miscalls, generic replies and reference-label quality remain limitations. Results are small-sample validation, not company-wide service performance.
 
-## 06 / Repository scope
+## 07 / Repository scope
 
 This public repository is a documentation showcase, not a runnable n8n deployment. Full n8n JSON, prompts, SOP content and raw review records are deliberately not included. No open-source license is granted for the underlying workflow source code.
